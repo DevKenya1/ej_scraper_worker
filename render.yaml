@@ -1,0 +1,14 @@
+services:
+  - type: web
+    name: ej-scraper
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt && python manage.py collectstatic --noinput
+    startCommand: python manage.py migrate --noinput && gunicorn config.wsgi
+    healthCheckPath: /api/health/
+    envVars:
+      - { key: PYTHON_VERSION, value: 3.12.4 }
+      - { key: DJANGO_SECRET_KEY, sync: false }
+      - { key: DATABASE_URL, sync: false }
+      - { key: SCRAPER_API_KEY, sync: false }
+      - { key: ALLOWED_HOSTS, sync: false }
